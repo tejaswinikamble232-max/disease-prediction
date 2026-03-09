@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Health Prediction System</title>
+  <link rel="stylesheet" href="login.css">
+  <style>
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>🔐 Health Prediction System</h2>
+
+    <input type="email" id="email" placeholder="Email" required>
+
+    <div class="password-wrapper">
+      <input type="password" id="password" placeholder="Password" required>
+      <span class="toggle-password" onclick="togglePassword('password', this)">👁</span>
+    </div>
+
+    <div id="confirmPasswordWrapper" style="display:none;" class="password-wrapper">
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+      <span class="toggle-password" onclick="togglePassword('confirmPassword', this)">👁</span>
+    </div>
+    
+    <button id="loginBtn">Login</button>
+    <button id="signupBtn" style="display: none;">Sign Up</button>
+
+    <p id="toggleForm">Don’t have an account? <a href="#">Sign Up</a></p>
+
+    <p id="message"></p>
+  </div>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { 
+      createUserWithEmailAndPassword, 
+      signInWithEmailAndPassword 
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const toggleForm = document.getElementById("toggleForm");
+    const confirmPasswordWrapper = document.getElementById("confirmPasswordWrapper");
+    const msg = document.getElementById("message");
+
+    let isSignup = false;
+
+    // Toggle Login/Signup
+    toggleForm.addEventListener("click", () => {
+      isSignup = !isSignup;
+      loginBtn.style.display = isSignup ? "none" : "block";
+      signupBtn.style.display = isSignup ? "block" : "none";
+      confirmPasswordWrapper.style.display = isSignup ? "block" : "none";
+      toggleForm.innerHTML = isSignup
+        ? `Already have an account? <a href="#">Login</a>`
+        : `Don’t have an account? <a href="#">Sign Up</a>`;
+    });
+
+    // Sign Up
+    signupBtn.addEventListener("click", async () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        msg.textContent = "⚠️ Passwords do not match!";
+        return;
+      }
+
+      try {
+        const userCred = await createUserWithEmailAndPassword(auth, email, password);
+        const uid = userCred.user.uid;
+
+        msg.textContent = "✅ Signup successful! Redirecting to profile...";
+        setTimeout(() => (window.location.href = "profile.html"), 1500);
+
+      } catch (error) {
+        msg.textContent = "⚠️ " + error.message;
+      }
+    });
+
+    // Login
+    loginBtn.addEventListener("click", async () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const userCred = await signInWithEmailAndPassword(auth, email, password);
+        const uid = userCred.user.uid;
+
+        // check if profile exists
+        const docRef = doc(db, "users", uid);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          window.location.href = "home.html"; // go home if profile exists
+        } else {
+          window.location.href = "profile.html"; // else complete profile
+        }
+      } catch (error) {
+        msg.textContent = "⚠️ " + error.message;
+      }
+    });
+
+    // Toggle show/hide password
+    window.togglePassword = function(id, el) {
+      const field = document.getElementById(id);
+      if (field.type === "password") {
+        field.type = "text";
+        el.textContent = "🙈";
+      } else {
+        field.type = "password";
+        el.textContent = "👁";
+      }
+    }
+  </script>
+</body>
+</html>
