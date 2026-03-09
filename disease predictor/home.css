@@ -1,0 +1,169 @@
+/* Global */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f4f7fb;
+  color: #333;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(25, 118, 210, 0.95);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+.navbar .logo { font-size: 1.6rem; font-weight: 700; color: white; }
+.navbar nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.navbar nav a:hover { color: #ffeb3b; }
+
+/* User info on navbar */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: 500;
+}
+.profile-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.profile-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 8px rgba(255,255,255,0.8);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #1976d2, #388e3c);
+  overflow: hidden;
+}
+.hero .overlay {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2), transparent 70%);
+  animation: floatBg 12s infinite linear;
+}
+@keyframes floatBg {
+  0% { transform: translate(-50px, -50px); }
+  50% { transform: translate(50px, 50px); }
+  100% { transform: translate(-50px, -50px); }
+}
+.hero-content { position: relative; z-index: 1; max-width: 850px; }
+.hero h1 { font-size: 3.2rem; margin-bottom: 15px; font-weight: 700; }
+.hero p { font-size: 1.2rem; margin-bottom: 30px; }
+.hero-buttons .btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  background: #ffeb3b;
+  color: #333;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.hero-buttons .btn.secondary { background: #fff; }
+.hero-buttons .btn:hover { 
+  transform: scale(1.08); 
+  box-shadow: 0 0 18px rgba(255,255,255,0.7); 
+}
+
+/* Features Section */
+.features { padding: 80px 20px; text-align: center; }
+h2 { font-size: 2.2rem; color: #1976d2; margin-bottom: 40px; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+.feature-card {
+  background: rgba(255,255,255,0.75);
+  padding: 30px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+.feature-card:hover { transform: translateY(-8px) scale(1.04); }
+
+/* About Section */
+.about {
+  background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+  padding: 80px 20px;
+}
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+.about-text { flex: 1 1 500px; text-align: left; }
+.about-text h2 { font-size: 2.2rem; color: #1976d2; margin-bottom: 20px; }
+.about-text p { margin-bottom: 20px; line-height: 1.7; color: #444; }
+.about-img { flex: 1 1 350px; text-align: center; }
+.about-img img {
+  max-width: 320px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  background: rgba(255,255,255,0.9);
+  padding: 15px;
+  backdrop-filter: blur(8px);
+}
+
+/* Reports Section */
+.reports-section { background: #f0f8f5; padding: 80px 20px; text-align: center; }
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+.report-card {
+  background: rgba(255,255,255,0.9);
+  padding: 30px;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+.report-card:hover { transform: translateY(-6px) scale(1.05); }
+
+/* Footer */
+.footer {
+  background: #1976d2;
+  color: white;
+  text-align: center;
+  padding: 25px 20px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
